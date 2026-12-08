@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal de RR. HH. — AndesCore Soluciones S.A.C.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">AC</div>
+        <div>
+          <p class="brand-eyebrow">Portal Interno de Gestión Humana · Perú</p>
+          <h1 class="brand-title">AndesCore Soluciones S.A.C.</h1>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="badge badge-neutral">RUC ficticio: 20999999001</span>
+        <span class="badge badge-accent">100% Estático · Datos ficticios</span>
+      </div>
+    </div>
+    <nav class="container tabs-nav" aria-label="Secciones del portal">
+      <button type="button" class="tab-btn is-active" data-tab="policies" aria-controls="panel-policies" aria-selected="true">
+        1. Buscador de políticas
+      </button>
+      <button type="button" class="tab-btn" data-tab="request" aria-controls="panel-request" aria-selected="false">
+        2. Registrar solicitud
+      </button>
+      <button type="button" class="tab-btn" data-tab="board" aria-controls="panel-board" aria-selected="false">
+        3. Tablero de seguimiento <span class="tab-counter" id="board-total-badge">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- SECCIÓN 1: BUSCADOR DE POLÍTICAS -->
+    <section id="panel-policies" class="tab-panel is-active" aria-labelledby="heading-policies">
+      <div class="section-header">
+        <div>
+          <h2 id="heading-policies">Políticas, procesos y reglamentos de RR. HH.</h2>
+          <p class="section-subtitle">
+            Consulta requisitos, flujo de atención paso a paso y base legal laboral peruana aplicable.
+          </p>
+        </div>
+      </div>
+
+      <div class="search-toolbar card">
+        <div class="search-input-wrap">
+          <label for="policy-search-input" class="sr-only">Buscar políticas</label>
+          <input
+            id="policy-search-input"
+            type="search"
+            placeholder="Buscar por palabra clave, norma (ej. D. Leg. 713, Ley 31572, CITT, paternidad)..."
+            autocomplete="off"
+          >
+          <button type="button" id="policy-clear-btn" class="btn btn-ghost btn-sm">Limpiar</button>
+        </div>
+        <div class="category-pills" id="policy-category-pills" role="group" aria-label="Filtrar por categoría">
+          <button type="button" class="pill is-active" data-category="Todas">Todas</button>
+          <button type="button" class="pill" data-category="Vacaciones">Vacaciones</button>
+          <button type="button" class="pill" data-category="Permisos">Permisos</button>
+          <button type="button" class="pill" data-category="Descanso médico">Descanso médico</button>
+          <button type="button" class="pill" data-category="Licencias">Licencias</button>
+          <button type="button" class="pill" data-category="Teletrabajo">Teletrabajo</button>
+          <button type="button" class="pill" data-category="Reglamento interno">Reglamento interno</button>
+        </div>
+      </div>
+
+      <div class="policies-layout">
+        <div class="policies-list-col">
+          <p class="results-meta" id="policy-results-meta">Mostrando políticas</p>
+          <div id="policies-list" class="policies-list"></div>
+        </div>
+        <aside class="policy-detail-col">
+          <div id="policy-detail-card" class="card policy-detail-card" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: FORMULARIO DE SOLICITUD -->
+    <section id="panel-request" class="tab-panel" aria-labelledby="heading-request" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="heading-request">Registro de solicitud de RR. HH.</h2>
+          <p class="section-subtitle">
+            Cada solicitud se valida en tiempo real contra las reglas de la política seleccionada.
+          </p>
+        </div>
+      </div>
+
+      <div class="request-layout">
+        <form id="request-form" class="card request-form" novalidate>
+          <div class="demo-bar">
+            <span class="demo-bar-label">Colaboradores ficticios de prueba:</span>
+            <div id="demo-employees-bar" class="demo-employees-list"></div>
+          </div>
+
+          <div id="form-error-summary" class="alert alert-error" role="alert" hidden></div>
+          <div id="form-success-banner" class="alert alert-success" role="status" hidden></div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="req-employee-code">Código de colaborador *</label>
+              <input id="req-employee-code" name="employeeCode" type="text" placeholder="Ej. EMP-101">
+              <p class="field-error" id="err-employeeCode"></p>
+            </div>
+
+            <div class="field-group">
+              <label for="req-employee-name">Nombre completo *</label>
+              <input id="req-employee-name" name="employeeName" type="text" placeholder="Se completa según el código" readonly>
+              <p class="field-error" id="err-employeeName"></p>
+            </div>
+
+            <div class="field-group">
+              <label for="req-area">Área *</label>
+              <input id="req-area" name="area" type="text" placeholder="Se completa según el código" readonly>
+              <p class="field-error" id="err-area"></p>
+            </div>
+
+            <div class="field-group">
+              <label for="req-type">Tipo de solicitud *</label>
+              <select id="req-type" name="requestType">
+                <option value="vacaciones">Vacaciones</option>
+                <option value="permisos">Permisos por horas</option>
+                <option value="descanso_medico">Descanso médico</option>
+                <option value="licencias">Licencias</option>
+                <option value="teletrabajo">Teletrabajo</option>
+              </select>
+              <p class="field-error" id="err-requestType"></p>
+            </div>
+
+            <div class="field-group" id="group-subtype">
+              <label for="req-subtype">Modalidad / Subtipo *</label>
+              <select id="req-subtype" name="subtype"></select>
+              <p class="field-error" id="err-subtype"></p>
+            </div>
+
+            <div class="field-group" id="group-balance" hidden>
+              <label for="req-balance">Saldo vacacional disponible (días)</label>
+              <input id="req-balance" name="vacationBalance" type="number" min="0" max="60" value="" placeholder="—" readonly>
+              <p class="field-hint">Dato referencial ficticio del colaborador seleccionado.</p>
+            </div>
+
+            <div class="field-group" id="group-days-per-week" hidden>
+              <label for="req-days-per-week">Días de teletrabajo por semana (1 a 4) *</label>
+              <input id="req-days-per-week" name="daysPerWeek" type="number" min="1" max="4" value="2">
+              <p class="field-error" id="err-daysPerWeek"></p>
+            </div>
+
+            <div class="field-group">
+              <label for="req-start-date" id="label-start-date">Fecha de inicio *</label>
+              <input id="req-start-date" name="startDate" type="date">
+              <p class="field-error" id="err-startDate"></p>
+            </div>
+
+            <div class="field-group" id="group-end-date">
+              <label for="req-end-date">Fecha de fin *</label>
+              <input id="req-end-date" name="endDate" type="date">
+              <p class="field-error" id="err-endDate"></p>
+            </div>
+
+            <div class="field-group" id="group-start-time" hidden>
+              <label for="req-start-time">Hora de inicio (08:00 - 18:00) *</label>
+              <input id="req-start-time" name="startTime" type="time">
+              <p class="field-error" id="err-startTime"></p>
+            </div>
+
+            <div class="field-group" id="group-end-time" hidden>
+              <label for="req-end-time">Hora de fin (hasta 19:00) *</label>
+              <input id="req-end-time" name="endTime" type="time">
+              <p class="field-error" id="err-endTime"></p>
+            </div>
+
+            <div class="field-group field-full" id="group-document-ref" hidden>
+              <label for="req-document-ref" id="label-document-ref">Documento / Referencia *</label>
+              <input id="req-document-ref" name="documentRef" type="text" placeholder="">
+              <p class="field-error" id="err-documentRef"></p>
+            </div>
+
+            <div class="field-group field-full">
+              <label for="req-reason" id="label-reason">Motivo / Observación</label>
+              <textarea id="req-reason" name="reason" rows="3" placeholder="Describe brevemente el motivo de tu solicitud..."></textarea>
+              <p class="field-error" id="err-reason"></p>
+            </div>
+
+            <div class="field-group field-full" id="group-telework-declaration" hidden>
+              <label class="checkbox-label">
+                <input id="req-telework-declaration" name="teleworkDeclaration" type="checkbox">
+                <span>Declaro contar con conexión a internet estable y condiciones básicas de ergonomía y seguridad laboral (Ley N.° 31572).</span>
+              </label>
+              <p class="field-error" id="err-teleworkDeclaration"></p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Validar y enviar solicitud</button>
+            <button type="button" id="form-reset-btn" class="btn btn-ghost">Limpiar formulario</button>
+          </div>
+        </form>
+
+        <aside class="card policy-guide-card" id="form-policy-guide" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: TABLERO DE SEGUIMIENTO -->
+    <section id="panel-board" class="tab-panel" aria-labelledby="heading-board" hidden>
+      <div class="section-header section-header-row">
+        <div>
+          <h2 id="heading-board">Tablero de seguimiento de solicitudes</h2>
+          <p class="section-subtitle">
+            Supervisa y actualiza el ciclo de atención: Recibida → En revisión → Aprobada o Rechazada.
+          </p>
+        </div>
+        <button type="button" id="board-reset-demo-btn" class="btn btn-ghost btn-sm">
+          Restaurar datos ficticios
+        </button>
+      </div>
+
+      <div class="kpi-grid" id="board-kpi-grid"></div>
+
+      <div class="card board-filters">
+        <div class="board-filters-row">
+          <div class="field-group">
+            <label for="board-search">Buscar solicitud</label>
+            <input id="board-search" type="search" placeholder="Código (SOL-...), colaborador, área o motivo...">
+          </div>
+          <div class="field-group">
+            <label for="board-status-filter">Estado</label>
+            <select id="board-status-filter">
+              <option value="Todos">Todos</option>
+              <option value="Recibida">Recibida</option>
+              <option value="En revisión">En revisión</option>
+              <option value="Aprobada">Aprobada</option>
+              <option value="Rechazada">Rechazada</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="board-type-filter">Tipo</label>
+            <select id="board-type-filter">
+              <option value="Todos">Todos</option>
+              <option value="vacaciones">Vacaciones</option>
+              <option value="permisos">Permisos</option>
+              <option value="descanso_medico">Descanso médico</option>
+              <option value="licencias">Licencias</option>
+              <option value="teletrabajo">Teletrabajo</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="board-columns" class="kanban-board"></div>
+    </section>
+  </main>
+
+  <!-- MODAL DE TRANSICIÓN / DETALLE -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Detalle de solicitud</h3>
+        <button type="button" id="modal-close-btn" class="btn btn-ghost btn-sm" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Portal RR. HH. — AndesCore Soluciones S.A.C. (Empresa y colaboradores ficticios para fines académicos/demostrativos).</p>
+      <p>Sin claves de API · Persistencia local en el navegador.</p>
+    </div>
+  </footer>
+
+  <script src="src/rrhh-logic.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
